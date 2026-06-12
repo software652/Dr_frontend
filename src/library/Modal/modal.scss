@@ -1,0 +1,122 @@
+@use '@theme/colors.module.scss' as *;
+@use '@theme/viewport.scss' as *;
+@use '@theme/common.module.scss' as *;
+@use '@theme/gradient.module.scss' as *;
+
+.modal {
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    z-index: 20;
+    top: 0;
+    left: 0;
+    padding: 1rem;
+    background-color: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    @include flex-model-nogap(row, center, center);
+    animation: overlayFadeIn 0.28s ease;
+
+    .modal-content-with-close {
+        position: relative;
+        max-width: 100%;
+        max-height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .close-icon {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        z-index: 2;
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow:
+            0 0 0 1px rgba(0, 0, 0, 0.04),
+            0 4px 16px rgba(0, 0, 0, 0.1);
+        transition:
+            background 0.2s ease,
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+
+        &:hover {
+            background: #fafafa;
+            transform: scale(1.06);
+            box-shadow:
+                0 0 0 1px rgba(0, 0, 0, 0.06),
+                0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        &:active {
+            transform: scale(0.96);
+        }
+
+        > svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        path {
+            fill: rgba(15, 23, 42, 0.85);
+        }
+    }
+
+    /* End-call modal: cleaner, less intrusive close button */
+    &.end-call-modal .close-icon {
+        top: 10px;
+        right: 15px;
+        transform: translate(35%, -35%);
+        width: 42px;
+        height: 42px;
+        box-shadow:
+            0 1px 2px rgba(15, 23, 42, 0.08),
+            0 6px 18px rgba(15, 23, 42, 0.12);
+
+        > svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        &:hover {
+            transform: translate(35%, -35%) scale(1.06);
+        }
+
+        &:active {
+            transform: translate(35%, -35%) scale(0.96);
+        }
+    }
+
+    > div {
+        animation: fadein 0.3s ease;
+    }
+}
+
+@keyframes overlayFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadein {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

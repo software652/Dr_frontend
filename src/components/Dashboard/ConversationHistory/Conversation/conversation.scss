@@ -1,0 +1,68 @@
+@use '@theme/colors.module.scss' as *;
+@use '@theme/viewport.scss' as *;
+@use '@theme/common.module.scss' as *;
+@use '@theme/gradient.module.scss' as *;
+
+.conversation-outer-wrapper {
+    @include flex-model(column, flex-start, flex-start, 0rem);
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 1rem;
+    border-radius: 10px;
+    background-color: $B1;
+    cursor: pointer;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    > .conversation-header {
+        @include flex-model(row, center, space-between, 1rem);
+        width: 100%;
+        min-width: 0;
+
+        > .conversation-info {
+            @include flex-model(column, flex-start, flex-start, 0.5rem);
+            min-width: 0;
+            flex: 1 1 0%;
+            overflow: hidden;
+
+            > p {
+                width: 100%;
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+
+                @include mobile {
+                    font-size: 0.9rem;
+                }
+
+                &:hover {
+                    color: $Gray3 !important;
+                }
+            }
+
+            > span {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                max-width: 100%;
+            }
+        }
+
+        > svg {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out;
+
+            > path {
+                fill: black;
+            }
+
+            &.open {
+                transform: rotate(90deg);
+            }
+        }
+    }
+}

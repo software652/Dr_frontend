@@ -1,0 +1,118 @@
+@use '@theme/colors.module.scss' as *;
+@use '@theme/viewport.scss' as *;
+.button {
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 3em;
+    cursor: pointer;
+    height: auto;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    line-height: 1;
+    width: 56px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: $B1;
+    background: linear-gradient(180deg, #2f7dd1 0%, #1f62ad 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 8px 18px rgba(31, 98, 173, 0.28);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+
+    &:hover:not(:disabled) {
+        background: linear-gradient(180deg, #3a8fe8 0%, #2672c7 100%);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.32),
+            0 10px 22px rgba(31, 98, 173, 0.34);
+        transform: translateY(-1px);
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(0);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.24),
+            0 5px 12px rgba(31, 98, 173, 0.22);
+    }
+
+    &:disabled {
+        opacity: 0.75;
+        cursor: not-allowed;
+    }
+
+    @include tablet {
+        width: 100%;
+    }
+
+    img {
+        max-height: 2.5rem;
+        width: 2.5rem;
+        margin: 0rem 0.4rem;
+    }
+    span {
+        margin: 0rem 0.625rem;
+    }
+    &.button--primary {
+        color: $B1;
+        background: linear-gradient(180deg, #2f7dd1 0%, #1f62ad 100%);
+    }
+    &.button--plan {
+        color: $Black16;
+        background-color: transparent;
+    }
+    &.button--danger {
+        color: $B1;
+        background: linear-gradient(180deg, #e44848 0%, #c92f2f 100%);
+    }
+    &.button--warning {
+        color: $Black16;
+        background: linear-gradient(180deg, #ffd873 0%, #ffc940 100%);
+    }
+    &.button--secondary {
+        color: $B1;
+        background: linear-gradient(180deg, #2f7dd1 0%, #1f62ad 100%);
+    }
+    &.button--small {
+        font-size: 0.75rem;
+        padding: 0.625rem 1rem;
+    }
+    &.button--medium {
+        font-size: 0.875rem;
+        padding: 0.68rem 1.25rem;
+    }
+    &.button--large {
+        font-size: 1rem;
+        padding: 0.75rem 1.5rem;
+    }
+
+    .loader {
+        border: 2px solid transparent;
+        border-radius: 50%;
+        border-top: 2px solid $B4;
+        width: 1rem;
+        height: 1rem;
+        -webkit-animation: spin 300ms linear infinite; /* Safari */
+        animation: spin 300ms linear infinite;
+    }
+
+    /* Safari */
+    @-webkit-keyframes spin {
+        0% {
+            -webkit-transform: rotate(0deg);
+        }
+        100% {
+            -webkit-transform: rotate(360deg);
+        }
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+}

@@ -1,0 +1,49 @@
+@use '@theme/colors.module.scss' as *;
+@use '@theme/viewport.scss' as *;
+@use '@theme/common.module.scss' as *;
+@use '@theme/gradient.module.scss' as *;
+
+.report-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    @include flex-model(row, center, flex-start, 1rem);
+    padding: 0.5rem;
+    border: 1px solid $Gray1;
+    border-radius: 10px;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    > svg {
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+    }
+
+    > .info {
+        width: 100%;
+        min-width: 0;
+        @include flex-model(column, flex-start, flex-start, 0.5rem);
+        overflow: hidden;
+
+        > a {
+            cursor: pointer;
+
+            &:hover {
+                > p {
+                    color: $Gray3 !important;
+                }
+            }
+        }
+    }
+
+    > .options {
+        @include flex-model(row, center, center, 0.5rem);
+
+        > svg {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+    }
+}

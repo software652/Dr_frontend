@@ -1,0 +1,173 @@
+@use '@theme/colors.module.scss' as *;
+@use '@theme/viewport.scss' as *;
+@use '@theme/common.module.scss' as *;
+
+/* Glass panel – liquid glass style */
+.transcription {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    margin-left: 20px;
+    width: 380px;
+    border-radius: 24px;
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.35) 100%);
+    backdrop-filter: var(--glass-blur, blur(28px));
+    -webkit-backdrop-filter: var(--glass-blur, blur(28px));
+    border: 1px solid var(--glass-border-dark, rgba(255, 255, 255, 0.4));
+    border-top-color: var(--glass-border-light, rgba(255, 255, 255, 0.95));
+    border-left-color: var(--glass-border-light, rgba(255, 255, 255, 0.85));
+    box-shadow:
+        0 24px 56px rgba(31, 38, 135, 0.14),
+        0 12px 28px rgba(0, 0, 0, 0.08),
+        inset 0 2px 4px rgba(255, 255, 255, 0.85),
+        inset 0 0 32px rgba(255, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    opacity: 1;
+    z-index: 30;
+    max-height: 80%;
+    height: 100%;
+    overflow: hidden;
+
+    &.close,
+    &.none {
+        max-height: 0;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    @include tablet {
+        width: 85%;
+        right: 1rem;
+    }
+
+    > .banner {
+        position: sticky;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        width: 100%;
+        min-height: 64px;
+        padding: 1rem 1.25rem;
+        background: rgba(255, 255, 255, 0.35);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+        border-radius: 24px 24px 0 0;
+        @include flex-model(row, center, space-between, 0);
+
+        > p {
+            color: var(--text-primary, rgba(15, 23, 42, 0.94));
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: -0.02em;
+            text-align: center;
+            align-self: center;
+            margin: auto;
+        }
+
+        > svg {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease;
+
+            > path {
+                fill: var(--text-secondary, rgba(15, 23, 42, 0.7));
+            }
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.55);
+                transform: scale(1.05);
+            }
+        }
+    }
+
+    > .messages-list {
+        max-height: 100%;
+        flex: 1;
+        overflow-y: auto;
+        padding: 1.25rem 1rem;
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        scroll-behavior: smooth;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.875rem;
+
+        > .message-wrapper {
+            padding: 0.875rem 1.125rem;
+            border-radius: 18px;
+            max-width: 88%;
+            line-height: 1.45;
+            font-size: 14px;
+            opacity: 0;
+            transform: translateY(8px);
+            animation: fadeInUp 0.3s ease forwards;
+
+            &.ai {
+                background: linear-gradient(135deg, rgba(49, 130, 206, 0.4), rgba(49, 130, 206, 0.24));
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.55);
+                align-self: flex-start;
+                color: var(--text-primary, rgba(15, 23, 42, 0.96));
+                box-shadow:
+                    0 4px 20px rgba(49, 130, 206, 0.18),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            }
+
+            &.user {
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.55));
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.9);
+                align-self: flex-end;
+                color: var(--text-primary, rgba(15, 23, 42, 0.94));
+                box-shadow:
+                    0 4px 16px rgba(0, 0, 0, 0.06),
+                    inset 0 2px 4px rgba(255, 255, 255, 0.75);
+            }
+
+            > .message-attachment-wrapper {
+                width: 100%;
+                @include flex-model(column, flex-start, flex-start, 0.5rem);
+
+                > .attached-images {
+                    width: 100%;
+                    @include flex-model(row, center, flex-start, 0.5rem);
+                    flex-wrap: wrap;
+
+                    > img {
+                        width: 72px;
+                        height: 72px;
+                        border-radius: 12px;
+                        border: 1px solid rgba(255, 255, 255, 0.5);
+                        object-fit: cover;
+                    }
+                }
+            }
+        }
+    }
+
+    > .chat-box {
+        padding: 1rem 1.25rem;
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 0 0 24px 24px;
+        position: sticky;
+        bottom: 0;
+        left: 0;
+        z-index: 1;
+        width: 100%;
+    }
+}

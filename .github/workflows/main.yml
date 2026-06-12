@@ -1,0 +1,70 @@
+name: Deploy Frontend to ECR and EC2 (SSM, Build-time Env)
+
+on:
+  push:
+    branches:
+      - dev
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1️⃣ Checkout code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2️⃣ Configure AWS credentials (OIDC)
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ap-south-1
+
+      # 3️⃣ Create frontend env file BEFORE build (same logic as old workflow)
+      - name: Create frontend env file from Secrets Manager
+        run: |
+          aws secretsmanager get-secret-value \
+            --secret-id dr-e-avaitar-frontend \
+            --query SecretString \
+            --output text \
+          | jq -r 'to_entries | .[] | "\(.key)=\(.value)"' > .env
+
+      # 4️⃣ Login to Amazon ECR
+      - name: Login to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
+      # 5️⃣ Build frontend Docker image (env baked in)
+      - name: Build Docker Image
+        run: |
+          docker build \
+            -t 475641479827.dkr.ecr.ap-south-1.amazonaws.com/doctor-e-frontend:prod .
+
+      # 6️⃣ Push image to ECR
+      - name: Push Docker Image to ECR
+        run: |
+          docker push 475641479827.dkr.ecr.ap-south-1.amazonaws.com/doctor-e-frontend:prod
+
+      # 7️⃣ Deploy frontend on EC2 via SSM (SSH replaced)
+      - name: Deploy Frontend on EC2 via SSM
+        run: |
+          aws ssm send-command \
+            --instance-ids "i-0c401e2a3dda04397" \
+            --document-name "AWS-RunShellScript" \
+            --comment "Deploy frontend using SSM (same as old SSH flow)" \
+            --parameters commands='[
+              "set -e",
+              "cd /home/ubuntu",
+
+              "aws ecr get-login-password --region ap-south-1 \
+                | docker login --username AWS --password-stdin 475641479827.dkr.ecr.ap-south-1.amazonaws.com",
+
+              "docker-compose down --volumes --remove-orphans",
+              "docker image prune -f",
+              "docker-compose pull",
+              "docker-compose up -d"
+            ]'

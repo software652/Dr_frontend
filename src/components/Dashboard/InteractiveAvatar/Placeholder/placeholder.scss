@@ -1,0 +1,106 @@
+@use '@theme/colors.module.scss' as *;
+@use '@theme/viewport.scss' as *;
+@use '@theme/common.module.scss' as *;
+@use '@theme/gradient.module.scss' as *;
+
+.initial-placeholder {
+    width: 100%;
+    max-width: 480px;
+    height: 70%;
+    max-height: 560px;
+    flex: 0 1 auto;
+    min-height: 0;
+    position: relative;
+    margin-left: auto;
+    margin-right: auto;
+    @include flex-model(column, center, center, 0);
+
+    @include mobile {
+        width: 100%;
+        max-width: none;
+    }
+
+    > .circular-placeholder {
+        width: 100%;
+        height: 100%;
+        min-height: 160px;
+        object-fit: fill;
+        object-position: center top;
+        border-radius: 10px;
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: center top;
+        box-shadow: 0 0px 10px rgba(0, 0, 0, 0.2);
+        display: block;
+
+        @include tablet {
+            width: 100%;
+        }
+    }
+
+    .circular-placeholder-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        @include flex-model(column, center, flex-end, 1rem);
+        border-radius: 10px;
+        transition: background-color 0.5s ease-in-out;
+        cursor: pointer;
+
+        // &:hover {
+        //     background-color: rgba(0, 0, 0, 0.418);
+        // }
+
+        button {
+            width: auto;
+            margin-bottom: 2rem;
+            border: 0;
+            color: $Black16;
+            background: #ffffff !important;
+            box-shadow: none;
+            transform: translateY(0);
+
+            &:hover:not(:disabled),
+            &:active:not(:disabled) {
+                background: #f5f5f5 !important;
+                box-shadow: none;
+                transform: translateY(0);
+            }
+
+            > svg {
+                width: 25px;
+                height: 25px;
+            }
+
+            &#start {
+                transform: scale(1);
+                transition: transform 0.3s ease-in-out;
+                &:hover {
+                    transform: scale(1.1);
+                    animation: glowing-btn-border 1.6s ease-in-out infinite;
+                }
+            }
+            &#starting,
+            &#control {
+                transform: scale(1.1);
+                animation: glowing-btn-border 1.6s ease-in-out infinite;
+            }
+        }
+    }
+}
+
+@keyframes glowing-btn-border {
+    0% {
+        box-shadow: 0 0 10px $Gray1;
+    }
+
+    50% {
+        box-shadow: 0 0 10px $Gray2;
+    }
+
+    100% {
+        box-shadow: 0 0 10px $Gray1;
+    }
+}

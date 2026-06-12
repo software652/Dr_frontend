@@ -1,0 +1,128 @@
+@use '@theme/colors.module.scss' as *;
+@use '@theme/viewport.scss' as *;
+@use '@theme/common.module.scss' as *;
+@use '@theme/gradient.module.scss' as *;
+
+.dynamic-upload-container {
+    width: 100%;
+    box-shadow:
+        0 18px 44px rgba(15, 23, 42, 0.12),
+        0 2px 8px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    padding: 1rem;
+    border-radius: 20px;
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.26) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.46);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    position: relative;
+    @include flex-model(column, flex-start, flex-start, 1rem);
+    max-height: 75vh;
+    overflow-y: auto;
+
+    @include tablet {
+        width: 100%;
+    }
+
+    .outer {
+        width: 100%;
+        @include flex-model(row, flex-start, space-between, 1rem);
+
+        @include tablet {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        > .left {
+            width: 100%;
+            @include flex-model(column, flex-start, flex-start, 1rem);
+
+            @include tablet {
+                width: 100%;
+            }
+
+            > .type,
+            > .xray,
+            > .report-type,
+            > .report-variant > .notation,
+            > .info,
+            > .selection {
+                width: 100%;
+            }
+
+            > .info {
+                @include flex-model(column, flex-start, flex-start, 1rem);
+            }
+
+            > .selection {
+                @include flex-model(column, flex-start, flex-start, 1rem);
+
+                > p {
+                    &::before {
+                        content: '*';
+                        color: red;
+                    }
+                }
+            }
+        }
+    }
+
+    .checkbox-group-wrapper {
+        > .info-wrapper {
+            min-width: 100px;
+            justify-content: flex-start !important;
+
+            > p {
+                line-height: 1.2rem;
+            }
+        }
+    }
+
+    > .report {
+        @include flex-model(column, flex-start, flex-start, 1rem);
+        width: 100%;
+
+        > svg {
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            border: 1px solid $SilveringGray;
+            border-radius: 10px;
+            padding: 0.25rem;
+        }
+
+        > p {
+            &::before {
+                content: '*';
+                color: red;
+            }
+        }
+    }
+
+    > button {
+        width: 250px;
+        height: 50px;
+
+        @include mobile {
+            width: 100%;
+        }
+    }
+}
+
+.modal.dynamic-upload-modal {
+    .modal-content-with-close {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+.dr-e .doctor-screen-main .modal.dynamic-upload-modal {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    z-index: 30;
+    background-color: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
